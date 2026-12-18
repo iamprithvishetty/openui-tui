@@ -16,12 +16,12 @@ behaviour and how openui-tui implements it.
 | Precedence | 1..9 Pratt table | identical table | Ternary wraps across lines |
 | Objects | `{key: value}` | same | |
 | Index / member | `a.b`, `a[0]` | same | Member on a node returns a prop |
-| Builtins | Count, First, Last, Sum, Avg, Min, Max, Sort, Filter, Round, Abs, Floor, Ceil | all implemented | `Each` is not, it is a render-time loop in the reference |
+| Builtins | Count, First, Last, Sum, Avg, Min, Max, Sort, Filter, Round, Abs, Floor, Ceil | all implemented | `Each` is not: it is a render-time loop in the reference, and this renderer expands children directly |
 | Actions | `Action([...])`, steps Run/ToAssistant/OpenUrl/Set/Reset | `Set` and `Run` execute; `OpenUrl` is passed to the host | |
 | Reserved calls | `Query`, `Mutation` | parsed | No host runtime to call |
 | Validation | unknown component, bad prop | unknown component becomes an error node and is reported, not drawn | |
 | Meta | incomplete, unresolved, orphaned, statementCount, errors | all four exposed on `Document` | |
-| Edit mode | `merge` patches | not implemented | Next |
+| Edit mode | `merge` patches | `merge.py`: override by id, append new ids, GC unreachable from root, keep `$state` | |
 | Prompt generation | `generateSystemPrompt` | `Library.system_prompt` | Smaller, same purpose |
 
 ## Deliberate differences

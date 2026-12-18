@@ -83,7 +83,7 @@ for chunk in model_stream():
 | Library-driven components, unknown components reported not crashed | yes |
 | Prompt generation from a library | yes |
 | Query / Mutation reserved calls | parsed, not executed (no host runtime) |
-| Nested edit mode (`merge`) | not yet |
+| Edit mode (`merge`): patch by id, GC unreachable, keep `$state` | yes |
 
 ## How it works
 

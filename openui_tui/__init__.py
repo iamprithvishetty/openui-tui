@@ -11,6 +11,7 @@ from .parser import parse, StreamingParser
 from .library import Library, load_library
 from .render import render_document
 from .stream import StreamRenderer
+from .merge import merge_statements
 
 __all__ = [
     "tokenize",
@@ -20,4 +21,5 @@ __all__ = [
     "load_library",
     "render_document",
     "StreamRenderer",
+    "merge_statements",
 ]

@@ -223,3 +223,45 @@ class LibraryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MergeTests(unittest.TestCase):
+    def test_patch_overrides_by_id(self):
+        from openui_tui.merge import merge_statements
+        base = 'root = Screen([h])\nh = Header("old")'
+        out = merge_statements(base, 'h = Header("new")')
+        self.assertIn('Header("new")', out)
+        self.assertNotIn('Header("old")', out)
+
+    def test_unreachable_statements_are_dropped(self):
+        from openui_tui.merge import merge_statements
+        base = 'root = Screen([h])\nh = Header("keep")\nstale = Text("drop me")'
+        out = merge_statements(base, 'h = Header("keep")')
+        self.assertNotIn("stale", out)
+
+    def test_state_statements_are_kept(self):
+        from openui_tui.merge import merge_statements
+        base = 'root = Screen([h])\nh = Header("x")\n$slot = 2'
+        out = merge_statements(base, 'h = Header("y")')
+        self.assertIn("$slot = 2", out)
+
+    def test_new_reachable_statement_is_added(self):
+        from openui_tui.merge import merge_statements
+        base = 'root = Screen([h])\nh = Header("x")'
+        out = merge_statements(base, 'h = Header("x")\nroot = Screen([h, b])\nb = Text("new")')
+        self.assertIn('b = Text("new")', out)
+
+    def test_fences_are_stripped(self):
+        from openui_tui.merge import merge_statements
+        base = 'root = Header("x")'
+        out = merge_statements(base, '```\nroot = Header("y")\n```')
+        self.assertIn('Header("y")', out)
+        self.assertNotIn("```", out)
+
+    def test_merged_program_still_renders(self):
+        from openui_tui.merge import merge_statements
+        base = 'root = Screen([h])\nh = Header("x")'
+        merged = merge_statements(base, 'h = Header("y", subtitle: "z")')
+        text = Renderer(LIB).render(parse(merged), 40).to_text()
+        self.assertIn("y", text)
+        self.assertIn("z", text)
