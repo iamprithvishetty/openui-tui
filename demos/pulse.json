@@ -1,0 +1,344 @@
+{
+  "name": "pulse",
+  "version": "1.0",
+  "notes": "Operations console components. Every component maps to a terminal primitive, so a model can compose screens without touching the renderer.",
+  "components": {
+    "Screen": {
+      "primitive": "stack",
+      "positional": [
+        "children"
+      ],
+      "children": "children",
+      "doc": "Top-level page. Everything else goes inside it.",
+      "props": {
+        "children": {
+          "type": "array",
+          "items": "node",
+          "required": true
+        },
+        "gap": {
+          "type": "number",
+          "default": 1
+        }
+      }
+    },
+    "Row": {
+      "primitive": "stack",
+      "positional": [
+        "children"
+      ],
+      "children": "children",
+      "doc": "Children side by side.",
+      "props": {
+        "children": {
+          "type": "array",
+          "items": "node",
+          "required": true
+        },
+        "gap": {
+          "type": "number",
+          "default": 2
+        },
+        "direction": {
+          "type": "string",
+          "default": "horizontal"
+        },
+        "weights": {
+          "type": "array",
+          "items": "number"
+        }
+      }
+    },
+    "Grid": {
+      "primitive": "grid",
+      "positional": [
+        "children"
+      ],
+      "children": "children",
+      "doc": "Equal-width cells.",
+      "props": {
+        "children": {
+          "type": "array",
+          "items": "node",
+          "required": true
+        },
+        "columns": {
+          "type": "number",
+          "default": 2
+        },
+        "gap": {
+          "type": "number",
+          "default": 2
+        }
+      }
+    },
+    "Card": {
+      "primitive": "card",
+      "positional": [
+        "children"
+      ],
+      "children": "children",
+      "doc": "Bordered panel with an optional title.",
+      "props": {
+        "children": {
+          "type": "array",
+          "items": "node",
+          "required": true
+        },
+        "title": {
+          "type": "string"
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "info",
+            "ok",
+            "warn",
+            "bad"
+          ]
+        },
+        "gap": {
+          "type": "number",
+          "default": 0
+        }
+      }
+    },
+    "Header": {
+      "primitive": "heading",
+      "doc": "Page title and one line of context.",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "subtitle": {
+          "type": "string"
+        }
+      },
+      "positional": [
+        "title"
+      ]
+    },
+    "Text": {
+      "primitive": "text",
+      "positional": [
+        "value"
+      ],
+      "doc": "A paragraph that wraps.",
+      "props": {
+        "value": {
+          "type": "string",
+          "required": true
+        },
+        "tone": {
+          "type": "string"
+        },
+        "muted": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "Callout": {
+      "primitive": "callout",
+      "doc": "A short warning or note with a coloured bar.",
+      "props": {
+        "title": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string",
+          "required": true
+        },
+        "tone": {
+          "type": "string",
+          "default": "info"
+        }
+      }
+    },
+    "Stat": {
+      "primitive": "stat",
+      "doc": "One number with a label and an optional change.",
+      "props": {
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "value": {
+          "type": "string",
+          "required": true
+        },
+        "delta": {
+          "type": "string"
+        }
+      }
+    },
+    "Table": {
+      "primitive": "table",
+      "doc": "A table; selectable rows take an onSelect action.",
+      "props": {
+        "caption": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "array",
+          "items": "string",
+          "required": true
+        },
+        "rows": {
+          "type": "array",
+          "items": "array",
+          "required": true
+        },
+        "align": {
+          "type": "array",
+          "items": "string"
+        },
+        "selectable": {
+          "type": "boolean",
+          "default": false
+        },
+        "selected": {
+          "type": "number"
+        },
+        "onSelect": {
+          "type": "action"
+        }
+      }
+    },
+    "Bar": {
+      "primitive": "barchart",
+      "doc": "Horizontal bars from {label, value, tone}.",
+      "props": {
+        "caption": {
+          "type": "string"
+        },
+        "data": {
+          "type": "array",
+          "items": "object",
+          "required": true
+        }
+      }
+    },
+    "Spark": {
+      "primitive": "sparkline",
+      "doc": "A one-line trend.",
+      "props": {
+        "data": {
+          "type": "array",
+          "items": "number",
+          "required": true
+        },
+        "tone": {
+          "type": "string"
+        }
+      }
+    },
+    "Progress": {
+      "primitive": "progress",
+      "doc": "A 0..1 bar with a label.",
+      "props": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number",
+          "required": true
+        },
+        "tone": {
+          "type": "string"
+        }
+      }
+    },
+    "Badge": {
+      "primitive": "badge",
+      "doc": "A small status pill.",
+      "props": {
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "tone": {
+          "type": "string",
+          "default": "info"
+        }
+      }
+    },
+    "Divider": {
+      "primitive": "divider",
+      "doc": "A horizontal rule.",
+      "props": {}
+    },
+    "Tabs": {
+      "primitive": "tabs",
+      "doc": "A tab strip; the active one is highlighted.",
+      "props": {
+        "items": {
+          "type": "array",
+          "items": "string",
+          "required": true
+        },
+        "active": {
+          "type": "string"
+        }
+      }
+    },
+    "Button": {
+      "primitive": "button",
+      "doc": "A control; Enter fires onClick.",
+      "props": {
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "tone": {
+          "type": "string"
+        },
+        "onClick": {
+          "type": "action"
+        }
+      },
+      "positional": [
+        "label"
+      ]
+    },
+    "Input": {
+      "primitive": "input",
+      "doc": "A text field.",
+      "props": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string",
+          "default": ""
+        },
+        "placeholder": {
+          "type": "string"
+        }
+      }
+    },
+    "KV": {
+      "primitive": "kv",
+      "doc": "Key/value rows.",
+      "props": {
+        "rows": {
+          "type": "array",
+          "items": "object",
+          "required": true
+        }
+      }
+    },
+    "Bullets": {
+      "primitive": "list",
+      "doc": "A bulleted list.",
+      "props": {
+        "items": {
+          "type": "array",
+          "items": "string",
+          "required": true
+        }
+      }
+    }
+  }
+}
