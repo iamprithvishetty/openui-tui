@@ -183,8 +183,30 @@ def record(demo, out_path, fps=12, chars_per_frame=3, hold_seconds=3.0,
     return out_path
 
 
+INTRO = (
+    "OpenUI, in a terminal",
+    [
+        "The model answers in OpenUI Lang. The renderer draws it as cells.",
+        "No browser, no JavaScript, no network. 80 columns is the viewport.",
+        "",
+        "Left: the language arriving.   Right: the interface it builds, live.",
+    ],
+    "openui-tui  -  Renderer track  -  Burn The Chat",
+)
+
+OUTRO = (
+    "openui-tui",
+    [
+        "Parser, evaluator, layout engine, streaming runtime.",
+        "35 tests. Any component library, described in JSON.",
+        "",
+        "github.com/prithvishetty/openui-tui",
+    ],
+    "Renderer track  -  Burn The Chat  -  December 2026",
+)
+
 if __name__ == "__main__":
     demo = sys.argv[1] if len(sys.argv) > 1 else "patch-plan.oui"
     out = sys.argv[2] if len(sys.argv) > 2 else str(ROOT / "build" / "demo.mp4")
-    record(demo, out)
+    record(demo, out, intro=INTRO, outro=OUTRO)
     print("wrote", out)
