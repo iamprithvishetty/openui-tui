@@ -55,7 +55,7 @@ class Component:
         args = [self.positional[0]] if self.positional else []
         named = [p.signature() for p in self.props
                  if p.name not in self.positional and p.name != self.children]
-        if self.children:
+        if self.children and self.children not in self.positional:
             named.append(f"{self.children}: [node]")
         return f"{self.name}({', '.join(args + named)})"
 
