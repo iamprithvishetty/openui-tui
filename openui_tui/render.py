@@ -343,7 +343,13 @@ class Renderer:
             return len(data) + len(cap_lines)
 
         if p == "sparkline":
-            data = [float(v) for v in (props.get("data") or [])]
+            raw = props.get("data") or []
+            data = []
+            for v in raw:
+                try:
+                    data.append(float(v))
+                except (TypeError, ValueError):
+                    continue  # a half-streamed array can hold None or text
             blocks = " ▁▂▃▄▅▆▇█"
             if not data:
                 return 1
