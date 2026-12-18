@@ -109,6 +109,14 @@ text ──▶ lexer ──▶ statements ──▶ Pratt parser ──▶ AST
 * **`stream.py`** - feed chunks, get a frame. A chunk boundary can land
   anywhere; the parser closes what it has and the renderer draws what is valid.
 
+## Other surfaces
+
+The same parser and layout engine drive a physical box: a Raspberry Pi CM5 with
+a round 3.4-inch DSI panel, a microphone and a speaker, where the answer is
+spoken and the screen is drawn as it arrives. See
+[openui-panel](https://github.com/iamprithvishetty/openui-panel) for the
+framebuffer backend and the voice loop.
+
 ## Libraries
 
 A library is JSON: components, typed props, and which primitive draws them.
